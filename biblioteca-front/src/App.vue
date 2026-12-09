@@ -13,6 +13,10 @@ const auth = useAuthStore()
       <RouterLink to="/bibliotecas">Bibliotecas</RouterLink>
       <RouterLink v-if="auth.autenticado" to="/minha-biblioteca">Minha biblioteca</RouterLink>
       <RouterLink v-if="auth.autenticado" to="/minha-biblioteca/livros">Meus livros</RouterLink>
+      <RouterLink v-if="auth.autenticado" to="/minha-biblioteca/emprestimos">
+        Empréstimos recebidos
+      </RouterLink>
+      <RouterLink v-if="auth.autenticado" to="/meus-emprestimos">Meus empréstimos</RouterLink>
       <RouterLink v-if="auth.autenticado" to="/perfil">Meu perfil</RouterLink>
 
       <button v-if="!auth.autenticado" type="button" @click="auth.login()">Entrar</button>
@@ -212,6 +216,21 @@ button.secundario {
 .badge-off {
   background: #f2f4f7;
   color: #52606d;
+}
+
+.badge-alerta {
+  background: #fef0c7;
+  color: #93370d;
+}
+
+.badge-neutro {
+  background: #f2f4f7;
+  color: #52606d;
+}
+
+.badge-erro {
+  background: #fee4e2;
+  color: #b42318;
 }
 
 .tabela-wrap {

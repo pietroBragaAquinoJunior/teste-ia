@@ -69,3 +69,28 @@ export interface ProblemDetail {
   detail?: string
   erros?: ErroDeCampo[]
 }
+
+export type StatusEmprestimo =
+  | 'SOLICITADO'
+  | 'ATIVO'
+  | 'DEVOLVIDO'
+  | 'RECUSADO'
+  | 'CANCELADO'
+
+export interface Emprestimo {
+  id: string
+  livroId: string
+  livroTitulo: string
+  livroAutor: string
+  bibliotecaId: string
+  bibliotecaNome: string
+  leitorId: string
+  leitorNome: string
+  status: StatusEmprestimo
+  solicitadoEm: string
+  aprovadoEm: string | null
+  prazoEm: string | null
+  devolvidoEm: string | null
+  renovacoes: number
+  atrasado: boolean
+}

@@ -77,6 +77,12 @@ trocar as URLs padrão.
 5. O **Catálogo** e a página de **Bibliotecas** são públicos: funcionam sem login.
    Clique em um livro para abrir o detalhe; o leitor logado pode solicitar o empréstimo ali.
    A capa é servida por `GET /api/livros/{id}/capa` (público).
+6. Para acompanhar o empréstimo:
+   - como leitor, use **Meus empréstimos** para cancelar, renovar ou registrar a devolução;
+   - como dono, use **Empréstimos recebidos** para aprovar/recusar solicitações e registrar
+     devoluções.
+   Aprovar uma solicitação marca o livro como indisponível e recusa automaticamente as demais
+   solicitações pendentes do mesmo livro.
 
 ## 5. Testar a API sem o front
 

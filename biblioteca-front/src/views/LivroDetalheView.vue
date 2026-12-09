@@ -132,7 +132,10 @@ async function solicitar() {
             </template>
           </dl>
 
-          <p v-if="mensagem" class="mensagem-sucesso">{{ mensagem }}</p>
+          <p v-if="mensagem" class="mensagem-sucesso">
+            {{ mensagem }}
+            <RouterLink :to="{ name: 'meus-emprestimos' }">Ver meus empréstimos</RouterLink>
+          </p>
           <p v-if="erroAcao" class="mensagem-erro">{{ erroAcao }}</p>
 
           <div class="acoes">

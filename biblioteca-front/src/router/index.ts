@@ -49,6 +49,18 @@ const router = createRouter({
       meta: { requerLogin: true },
     },
     {
+      path: '/minha-biblioteca/emprestimos',
+      name: 'emprestimos-recebidos',
+      component: () => import('@/views/EmprestimosRecebidosView.vue'),
+      meta: { requerLogin: true },
+    },
+    {
+      path: '/meus-emprestimos',
+      name: 'meus-emprestimos',
+      component: () => import('@/views/MeusEmprestimosView.vue'),
+      meta: { requerLogin: true },
+    },
+    {
       path: '/callback',
       name: 'callback',
       component: () => import('@/views/CallbackView.vue'),
