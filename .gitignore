@@ -4,7 +4,7 @@ Thumbs.db
 
 # Editores
 .idea/
-.vscode/
+/.vscode/
 
 # Variáveis de ambiente locais
 .env
