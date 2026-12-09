@@ -1,0 +1,175 @@
+{
+  "realm": "biblioteca",
+  "displayName": "Biblioteca Particular",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "verifyEmail": false,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["pt-BR", "en"],
+  "defaultLocale": "pt-BR",
+  "clients": [
+    {
+      "clientId": "biblioteca-front",
+      "name": "Biblioteca Front",
+      "description": "SPA Vue com Authorization Code + PKCE",
+      "rootUrl": "http://localhost:5173",
+      "baseUrl": "http://localhost:5173",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "bearerOnly": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*"
+      },
+      "defaultClientScopes": ["profile", "email", "roles", "web-origins", "acr", "basic"],
+      "optionalClientScopes": ["address", "phone", "offline_access"],
+      "protocolMappers": [
+        {
+          "name": "biblioteca-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "biblioteca-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "biblioteca-api",
+      "name": "Biblioteca API",
+      "description": "Resource server que valida os tokens do Keycloak",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false
+    },
+    {
+      "clientId": "biblioteca-dev",
+      "name": "Biblioteca Dev",
+      "description": "Cliente publico apenas para testes locais via password grant",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "bearerOnly": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [],
+      "webOrigins": [],
+      "defaultClientScopes": ["profile", "email", "roles", "web-origins", "acr", "basic"],
+      "protocolMappers": [
+        {
+          "name": "biblioteca-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "biblioteca-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "dono",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "dono@example.com",
+      "firstName": "Dono",
+      "lastName": "Teste",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dono123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "leitor",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "leitor@example.com",
+      "firstName": "Leitor",
+      "lastName": "Teste",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "leitor123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "dono2",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "dono2@example.com",
+      "firstName": "Dono",
+      "lastName": "Dois",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dono123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "leitor2",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "leitor2@example.com",
+      "firstName": "Leitor",
+      "lastName": "Dois",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "leitor123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "leitor3",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "leitor3@example.com",
+      "firstName": "Leitor",
+      "lastName": "Três",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "leitor123",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
