@@ -100,7 +100,12 @@ curl -s -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/me | jq
 ```bash
 docker compose logs -f keycloak     # acompanhar o Keycloak
 docker compose down                 # parar a infraestrutura
-cd biblioteca-api && ./mvnw test    # testes da API (exigem Postgres e Keycloak)
+cd biblioteca-api && ./mvnw test    # testes da API; usam o schema isolado biblioteca_test
 cd biblioteca-front && npm run test:unit
 cd biblioteca-front && npm run build
 ```
+
+Os testes da API **não tocam** nas tabelas de desenvolvimento/produção: o perfil `test`
+aponta para o schema `biblioteca_test` no Postgres local e o Flyway está com
+`clean-disabled=true`. Ainda assim, nunca rode a suíte apontando `SPRING_DATASOURCE_URL`
+para um banco real.
