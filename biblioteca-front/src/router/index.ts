@@ -10,6 +10,21 @@ const router = createRouter({
       component: () => import('@/views/HomeView.vue'),
     },
     {
+      path: '/livros/:id',
+      name: 'livro-detalhe',
+      component: () => import('@/views/LivroDetalheView.vue'),
+    },
+    {
+      path: '/bibliotecas',
+      name: 'bibliotecas',
+      component: () => import('@/views/BibliotecasView.vue'),
+    },
+    {
+      path: '/bibliotecas/:id',
+      name: 'biblioteca',
+      component: () => import('@/views/BibliotecaView.vue'),
+    },
+    {
       path: '/minha-biblioteca',
       name: 'minha-biblioteca',
       component: () => import('@/views/MinhaBibliotecaView.vue'),

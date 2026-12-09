@@ -10,6 +10,7 @@ const auth = useAuthStore()
 
     <nav class="acoes">
       <RouterLink to="/">Catálogo</RouterLink>
+      <RouterLink to="/bibliotecas">Bibliotecas</RouterLink>
       <RouterLink v-if="auth.autenticado" to="/minha-biblioteca">Minha biblioteca</RouterLink>
       <RouterLink v-if="auth.autenticado" to="/minha-biblioteca/livros">Meus livros</RouterLink>
       <RouterLink v-if="auth.autenticado" to="/perfil">Meu perfil</RouterLink>

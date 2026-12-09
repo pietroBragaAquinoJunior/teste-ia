@@ -11,7 +11,8 @@ public record LivroResumoResponse(
         String genero,
         Integer ano,
         EstadoConservacao estadoConservacao,
-        boolean disponivel
+        boolean disponivel,
+        boolean temCapa
 ) {
 
     public static LivroResumoResponse from(Livro livro) {
@@ -24,7 +25,8 @@ public record LivroResumoResponse(
                 livro.getGenero(),
                 livro.getAno(),
                 livro.getEstadoConservacao(),
-                livro.isDisponivel()
+                livro.isDisponivel(),
+                livro.getCapaBase64() != null
         );
     }
 }

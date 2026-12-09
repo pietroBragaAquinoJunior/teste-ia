@@ -20,6 +20,9 @@ import java.util.UUID;
 @Service
 public class LivroService {
 
+    public record Capa(byte[] bytes, String mime) {
+    }
+
     private static final int CAPA_MAX_BYTES = 2 * 1024 * 1024;
     private static final Set<String> CAPA_MIMES = Set.of("image/jpeg", "image/png", "image/webp");
 
@@ -99,6 +102,15 @@ public class LivroService {
     @Transactional(readOnly = true)
     public LivroResponse detalhe(UUID id) {
         return LivroResponse.from(buscarEntidade(id));
+    }
+
+    @Transactional(readOnly = true)
+    public Capa obterCapa(UUID id) {
+        Livro livro = buscarEntidade(id);
+        if (livro.getCapaBase64() == null || livro.getCapaMime() == null) {
+            throw new RecursoNaoEncontradoException("Este livro não possui capa.");
+        }
+        return new Capa(Base64.getDecoder().decode(livro.getCapaBase64()), livro.getCapaMime());
     }
 
     private void aplicar(Livro livro, LivroRequest request) {

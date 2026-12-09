@@ -20,6 +20,7 @@ public record LivroResponse(
         String capaBase64,
         String capaMime,
         boolean disponivel,
+        boolean temCapa,
         Instant criadoEm,
         Instant atualizadoEm
 ) {
@@ -42,6 +43,7 @@ public record LivroResponse(
                 livro.getCapaBase64(),
                 livro.getCapaMime(),
                 livro.isDisponivel(),
+                livro.getCapaBase64() != null,
                 livro.getCriadoEm(),
                 livro.getAtualizadoEm()
         );

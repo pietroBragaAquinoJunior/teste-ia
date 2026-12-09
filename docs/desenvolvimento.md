@@ -74,6 +74,9 @@ trocar as URLs padrão.
 3. Você volta para `/perfil`, que chama `GET /api/me` com o token do Keycloak.
 4. Na primeira vez, acesse **Minha biblioteca** no menu para criar sua biblioteca.
    Depois use **Meus livros** para cadastrar o primeiro livro, com capa opcional.
+5. O **Catálogo** e a página de **Bibliotecas** são públicos: funcionam sem login.
+   Clique em um livro para abrir o detalhe; o leitor logado pode solicitar o empréstimo ali.
+   A capa é servida por `GET /api/livros/{id}/capa` (público).
 
 ## 5. Testar a API sem o front
 

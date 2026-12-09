@@ -27,6 +27,7 @@ export interface LivroResumo {
   ano: number | null
   estadoConservacao: EstadoConservacao | null
   disponivel: boolean
+  temCapa: boolean
 }
 
 export interface Livro extends LivroResumo {
